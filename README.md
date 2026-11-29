@@ -66,7 +66,9 @@ The navigation is divided into three areas:
 | Executive summary | Overview | Cross-system summary |
 | Section A - Health systems | Global Health, Capacity Strain, Pandemic Recovery, Resource Efficiency | Country / health-system level |
 | Section B - Facility operations | Medicine Inventory, Procurement, Clinical Waste, Water and Energy, Resource Coordination | Facility / operational level |
-| Analytics and governance | Reports, Settings | Filtered exports and data management |
+| Analytics and governance | Reports, Research & Model Lab, Settings | Filtered exports, exploratory model results, and data management |
+
+The Overview includes a compact Research & Model Lab snapshot, and the standalone **Research & Model Lab** fetches its read-only results from `public/research-model/results.json` and provides downloads of the original analysis files stored beside it. It is intentionally isolated from the active health dataset and facility records; it does not load the Python pickle or generate live predictions. Files in this public directory are downloadable by anyone who can access the deployed application.
 
 The sidebar, active-module selection, and responsive navigation are managed by [src/components/Layout.tsx](src/components/Layout.tsx). [src/App.tsx](src/App.tsx) owns the active dataset and operational state, hydrates saved browser state, and routes navigation to module components.
 

@@ -11,6 +11,7 @@ import { ClinicalWasteIntelligence } from './components/modules/ClinicalWasteInt
 import { WaterEnergyMonitor } from './components/modules/WaterEnergyMonitor';
 import { ResourceCoordination } from './components/modules/ResourceCoordination';
 import { ReportsModule } from './components/modules/ReportsModule';
+import { ResearchModelLab } from './components/modules/ResearchModelLab';
 import { SettingsModule } from './components/modules/SettingsModule';
 import { createDemonstrationOperationalData } from './data/demonstrationData';
 import {
@@ -296,6 +297,8 @@ export default function App() {
             operational={operational}
           />
         );
+      case 'research-model-lab':
+        return <ResearchModelLab />;
       case 'settings':
         return (
           <SettingsModule

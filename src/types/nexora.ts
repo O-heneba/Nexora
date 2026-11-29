@@ -4,6 +4,7 @@ export type ModuleId =
   | 'capacity-strain'
   | 'pandemic-recovery'
   | 'resource-efficiency'
+  | 'research-model-lab'
   | 'medicine-inventory'
   | 'procurement'
   | 'clinical-waste'

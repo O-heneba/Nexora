@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight, Upload } from 'lucide-react';
+import { ArrowRight, FlaskConical, Upload } from 'lucide-react';
 import {
   ModuleId,
   OperationalDataState,
@@ -19,6 +19,7 @@ import { evaluateMedicineStatus } from './MedicineInventory';
 import { DataSourceTag, SemanticStatusText } from '../SourceLabel';
 import { AiInsightPanel } from '../AiInsightPanel';
 import { linearRegressionForecast, MlForecastPoint } from '../../utils/mlForecast';
+import { useResearchModelResults } from '../../hooks/useResearchModelResults';
 
 interface Props {
   organiserDataset: OrganiserDatasetState | null;
@@ -31,6 +32,8 @@ export const OverviewDashboard: React.FC<Props> = ({
   operational,
   onNavigate,
 }) => {
+  const { results: researchResults, error: researchError } = useResearchModelResults();
+
   // Section A KPIs are derived only from the loaded country-level dataset.
   const sectionAStats = useMemo(() => {
     if (!organiserDataset || organiserDataset.records.length === 0) {
@@ -262,6 +265,75 @@ export const OverviewDashboard: React.FC<Props> = ({
           'Linear trends do not capture sudden shocks, seasonality, or clinical causation.',
         ]}
       />
+
+      <section className="rounded-lg border border-slate-200 bg-white p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <FlaskConical className="h-4 w-4 text-teal-700" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-slate-900">
+                Research &amp; Model Lab Snapshot
+              </h3>
+              <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800">
+                Exploratory
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-slate-600">
+              Saved notebook results, separate from live application data and forecasts.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('research-model-lab')}
+            className="inline-flex items-center gap-1 self-start text-xs font-medium text-teal-700 hover:text-teal-900 sm:self-center"
+          >
+            View full lab
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        {researchError ? (
+          <p role="alert" className="mt-4 text-sm text-red-700">
+            {researchError}
+          </p>
+        ) : researchResults ? (
+          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="rounded-md bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">Systems evaluated</p>
+              <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">
+                {researchResults.dataset.totalSystems}
+              </p>
+            </div>
+            <div className="rounded-md bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">Notebook test accuracy</p>
+              <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">
+                {researchResults.evaluation.accuracyPct.toFixed(2)}%
+              </p>
+            </div>
+            <div className="rounded-md bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">High-strain recall</p>
+              <p className="mt-1 text-lg font-semibold tabular-nums text-amber-700">
+                {researchResults.evaluation.highStrainRecallPct}%
+              </p>
+            </div>
+            <div className="rounded-md bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">Model</p>
+              <p className="mt-1 text-sm font-semibold text-slate-900">
+                {researchResults.model.algorithm.replace('Classifier', '')} ·{' '}
+                {researchResults.model.trees} trees
+              </p>
+            </div>
+          </div>
+        ) : (
+          <p role="status" className="mt-4 text-sm text-slate-500">
+            Loading saved research results…
+          </p>
+        )}
+
+        <p className="mt-3 text-xs leading-5 text-amber-800">
+          Snapshot only: the label was derived from the same five inputs, so these results do not demonstrate future prediction.
+        </p>
+      </section>
 
       {/* SECTION A SUMMARY */}
       <section className="space-y-4">

@@ -1,0 +1,31 @@
+{
+  "model": {
+    "algorithm": "RandomForestClassifier",
+    "trees": 100,
+    "scikitLearnVersion": "1.6.1",
+    "trainingRecords": 169,
+    "testRecords": 43,
+    "randomState": 42
+  },
+  "dataset": {
+    "totalSystems": 212,
+    "highStrain": 29,
+    "notHighStrain": 183
+  },
+  "evaluation": {
+    "accuracyPct": 93.02,
+    "highStrainRecallPct": 50,
+    "highStrainTestRecords": 6,
+    "confusionMatrix": [
+      [37, 0],
+      [3, 3]
+    ]
+  },
+  "features": [
+    { "name": "Vacancy rate", "importance": 0.480447 },
+    { "name": "Burnout index", "importance": 0.163678 },
+    { "name": "Elective waiting time", "importance": 0.147413 },
+    { "name": "ED 4-hour performance", "importance": 0.116641 },
+    { "name": "ICU occupancy", "importance": 0.091821 }
+  ]
+}
