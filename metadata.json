@@ -1,0 +1,8 @@
+{
+  "name": "NEXORA",
+  "description": "Intelligent Healthcare Capacity and Resource Optimisation Platform — Understanding Health Systems. Optimising Resources. Reducing Waste.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
